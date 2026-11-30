@@ -17,15 +17,26 @@ It detects the running terminal's image protocol at runtime and renders the imag
 
 ## Installation
 
+### Download a prebuilt binary
+
+Download the archive for your platform from the [releases page](https://github.com/seamile/isee/releases), extract it, and move `isee` into a directory on your `$PATH`. For example, on Linux x86_64:
+
+```sh
+tar xzf isee-linux-x86_64.tgz
+sudo install -m 755 isee /usr/local/bin/
+```
+
+On Windows, extract `isee-windows-x86_64.zip` and move `isee.exe` into a directory on your `%PATH%`. Prebuilt binaries need neither Rust nor `nasm`.
+
+### Build from source
+
 Install with Cargo:
 
 ```sh
 cargo install isee
 ```
 
-Or download a prebuilt binary from the [releases page](https://github.com/seamile/isee/releases).
-
-Building from source requires Rust 1.98 or newer. On x86_64, it also requires `nasm` to assemble the AV1 decoder's kernels for AVIF support. Install it with `apt install nasm` on Debian or Ubuntu, or `brew install nasm` on macOS. Prebuilt binaries need neither Rust nor `nasm`.
+Building from source requires Rust 1.98 or newer. On x86_64, it also requires `nasm` to assemble the AV1 decoder's kernels for AVIF support. Install it with `apt install nasm` on Debian or Ubuntu, or `brew install nasm` on macOS.
 
 On Intel macOS, use NASM 3.02 or newer. This checkout's Cargo configuration adds the macOS platform metadata to the AV1 decoder's assembly objects, avoiding the linker's `no platform load command found` warning. Older NASM versions still build but cannot add that metadata. When installing outside this checkout, use `NASMENV='!--pragma!macho build_version macos,10,12' cargo install isee`. If upgrading an existing build, run `cargo clean -p rav1d` once so its cached assembly objects are rebuilt.
 
